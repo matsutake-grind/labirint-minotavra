@@ -1,0 +1,6 @@
+/.state/
+*.sqlite*
+.env*
+*.log
+.DS_Store
+node_modules/

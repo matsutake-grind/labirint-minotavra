@@ -1,0 +1,476 @@
+.vault-only {
+  background: #161411 url('../assets/hub/back.webp') center / cover fixed;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  margin: 0;
+}
+.vault-home {
+  display: block;
+  color: #ffdda0;
+  font:
+    700 26px 'Philosopher',
+    serif;
+  margin: 20px auto;
+  text-align: center;
+  text-shadow: 0 2px 6px black;
+}
+.kv,
+.kv *,
+.kv-link {
+  box-sizing: border-box;
+}
+.kv {
+  --line-gold: #997346;
+  --light-gold: #ffda8b;
+  --paper: #f8eedb;
+  --muted: #d0bfa6;
+  width: min(896px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  background: #191410;
+  color: var(--paper);
+  border: 1px solid var(--line-gold);
+  border-radius: 12px;
+  font:
+    16px/1.35 'PT Sans',
+    sans-serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  box-shadow: 0 28px 80px #080501c9;
+}
+.kv::backdrop {
+  background: rgba(9, 8, 7, 0.82);
+  backdrop-filter: blur(4px);
+}
+.kv-head,
+.kv-count,
+.kv-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.kv-head {
+  padding: 16px 22px;
+  background: #281d14;
+  border-bottom: 1px solid #684728;
+}
+.kv-brand {
+  margin-right: auto;
+}
+.kv-brand small,
+.kv-earned {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #e1b979;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+.kv h2,
+.kv h3 {
+  margin: 0;
+  color: var(--paper);
+  font:
+    700 30px/1.16 'Philosopher',
+    serif;
+}
+.kv h3 {
+  font-size: 23px;
+}
+.kv-demo {
+  color: #8ed2bc;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.kv-body {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+}
+.kv-body > p {
+  padding: 26px;
+  grid-column: 1/-1;
+}
+.kv-body > button {
+  margin: 0 25px 20px;
+}
+.kv-display {
+  background:
+    radial-gradient(ellipse at 50% 34%, #59372450, transparent 58%),
+    linear-gradient(180deg, #1d1914, #130f0d);
+  border-right: 1px solid #61452c;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px;
+}
+.kv-scene {
+  --ink: #ffbc5f;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 210px;
+  isolation: isolate;
+}
+.kv-scene::before,
+.kv-scene::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: 180px;
+  border: 1px solid var(--ink);
+  opacity: 0.38;
+}
+.kv-scene::after {
+  width: 205px;
+  border: 2px dotted var(--ink);
+  opacity: 0.25;
+  background: radial-gradient(closest-side, var(--ink), transparent);
+}
+.kv-scene img {
+  width: min(265px, 100%);
+  filter: drop-shadow(0 10px 12px #08030299);
+}
+.kv-scene.crest img {
+  width: 154px;
+  border-radius: 50%;
+  border: 3px double var(--ink);
+}
+.kv-scene.reveal img {
+  animation: kv-appear 0.36s ease-out both;
+}
+@keyframes kv-appear {
+  from {
+    transform: scale(0.7) rotate(-12deg);
+    opacity: 0.1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kv-scene.reveal img {
+    animation: none;
+  }
+}
+.kv-collection {
+  padding: 26px 24px;
+}
+.kv-count b {
+  color: #e4b571;
+  font-variant-numeric: tabular-nums;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 17px 0;
+}
+.kv button,
+.kv-link,
+.kv-badge {
+  font:
+    700 16px/1.15 'PT Sans',
+    sans-serif;
+  cursor: pointer;
+  min-height: 48px;
+  color: inherit;
+  touch-action: manipulation;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.kv button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.kv button:focus-visible,
+.kv-link:focus-visible,
+.kv-badge:focus-visible {
+  outline: 2px solid #fff4bf;
+  outline-offset: 3px;
+}
+.kv .kv-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: #251d16;
+  padding: 10px 3px 8px;
+  gap: 6px;
+  border: 1px solid #4b3b2b;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.1;
+  min-width: 0;
+}
+.kv-item span {
+  display: grid;
+  align-content: center;
+  min-height: 2.2em;
+}
+.kv-item small {
+  color: #d2c0a7;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.kv-item .kv-art {
+  width: min(72px, 86%);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  opacity: 0.86;
+}
+.kv .kv-item.have {
+  background: #34271c;
+  border-color: #947044;
+}
+.kv-item.have .kv-art {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px #19120b,
+    0 0 0 3px var(--ink);
+}
+.kv .kv-item.chosen,
+.kv .kv-item:hover {
+  border-color: var(--ink);
+  background: #45301f;
+}
+.kv-item.have small {
+  color: var(--light-gold);
+}
+.kv-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.kv-note + .kv-note {
+  margin-top: 8px;
+}
+.kv .kv-close {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid #6c5135;
+  background: #211910;
+  color: #ebd4ad;
+  font-size: 28px;
+  border-radius: 50%;
+}
+.kv .kv-close:hover,
+.kv-minor:hover {
+  background: #423123;
+}
+.kv-minor,
+.kv-primary {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #967146;
+  background: transparent;
+  border-radius: 6px;
+}
+.kv .kv-primary {
+  color: #2c1609;
+  background: #edb769;
+  border-color: #ffdc91;
+  box-shadow:
+    inset 0 0 0 3px #edb769,
+    inset 0 0 0 4px #a9713c;
+}
+.kv .kv-primary:hover {
+  background: #ffcf80;
+}
+.kv-history {
+  margin-top: 15px;
+  border-top: 1px solid #503c2a;
+  color: #e7c698;
+  font-size: 14px;
+}
+.kv-history summary {
+  padding: 13px 0;
+  cursor: pointer;
+}
+.kv-record {
+  font-size: 13px;
+  color: var(--paper);
+  margin: 5px 0;
+  gap: 5px;
+}
+.kv-record b {
+  white-space: nowrap;
+  font-weight: 400;
+}
+.kv-link {
+  border: 1px solid #c99552;
+  border-radius: 9px;
+  color: #ffe4a6;
+  background: linear-gradient(110deg, #352518, #211910);
+  padding: 10px 15px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  max-width: 100%;
+  min-width: 0;
+}
+.kv-link:hover {
+  border-color: #ffe19b;
+  background: #39291a;
+}
+.kv-link img {
+  width: 72px;
+  flex: none;
+}
+.kv-link b {
+  display: block;
+  font:
+    700 20px 'Philosopher',
+    serif;
+}
+.kv-label small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  color: #d4be9e;
+}
+.kv-arrow {
+  font-size: 25px;
+  margin-left: auto;
+}
+.stall-shelf .kv-link {
+  margin: 12px auto 0;
+  width: 100%;
+}
+.gift .kv-link {
+  flex: 0 1 338px;
+  order: -1;
+}
+.kv-badge {
+  position: absolute;
+  z-index: 2;
+  right: 9px;
+  top: 10px;
+  border: 3px double var(--ink);
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  padding: 2px;
+  background: #1f170f;
+  box-shadow: 0 3px 8px #0008;
+}
+.kv-badge img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+@media (max-width: 740px) {
+  .kv-body {
+    grid-template-columns: 100%;
+  }
+  .kv-head {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .kv-brand small {
+    display: none;
+  }
+  .kv h2,
+  .kv h3 {
+    font-size: 20px;
+  }
+  .kv-demo {
+    font-size: 12px;
+  }
+  .kv-display {
+    padding: 14px;
+    gap: 9px;
+    border: 0;
+    border-bottom: 1px solid #61452c;
+  }
+  .kv-scene {
+    height: 110px;
+  }
+  .kv-scene img {
+    width: 156px;
+  }
+  .kv-scene.crest img {
+    width: 92px;
+  }
+  .kv-scene::before {
+    width: 97px;
+  }
+  .kv-scene::after {
+    width: 109px;
+  }
+  .kv-collection {
+    padding: 16px 12px;
+  }
+  .kv-grid {
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .kv .kv-item {
+    font-size: 12px;
+    padding-inline: 1px;
+    overflow-wrap: anywhere;
+  }
+  .kv-note {
+    font-size: 14px;
+  }
+  .kv button.kv-close {
+    width: 48px;
+  }
+}
+@media (max-width: 385px) {
+  .kv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-height: 490px) and (min-width: 741px) {
+  .kv-head {
+    padding: 6px 16px;
+  }
+  .kv-scene {
+    height: 126px;
+  }
+  .kv-scene img {
+    width: 161px;
+  }
+  .kv-scene.crest img {
+    width: 94px;
+  }
+  .kv-scene::before {
+    width: 110px;
+  }
+  .kv-scene::after {
+    width: 125px;
+  }
+  .kv-display {
+    justify-content: flex-start;
+    padding: 15px;
+  }
+  .kv-item .kv-art {
+    width: 44px;
+  }
+  .kv-collection {
+    padding: 12px 16px;
+  }
+  .kv-grid {
+    margin: 8px 0;
+  }
+}
+.kv-note {
+  overflow-wrap: anywhere;
+}
